@@ -1,0 +1,96 @@
+\section{Proof of the local comparison formula}\label{sec:proof}
+
+\smallhead{Uniform bounds}
+We already have $v_h\ge0$ and the gradient bound \eqref{eq:basic}. To
+bound $v_h$ above, work by subsequences in an upper-test patch of
+Lemma~\ref{lem:sign}, taking $z_h\to z_0$. Use as a test
+$P=S_h^++B+Lr^2$, where $B$ vanishes at $z_0$ and is a large positive
+constant on the lateral boundary of the patch. For a point component
+there is no lateral boundary. Take the constant and $L$ so large, but
+fixed, that $P$ on the entire boundary exceeds the uniform oscillation
+bound for $v_h$ by one. Then $v_h-P$ has an interior maximum. The
+additional normal derivative only increases the gradient norm relative to
+the lower bound $p_h^+$ used in the proof of \eqref{eq:plus}.
+At this maximum
+\[
+  v_h\le\Delta P-H(x,DP)/h\le C .
+\]
+This and the oscillation bound give boundedness. The subsequence argument
+excludes any unbounded sequence.
+
+\smallhead{Representation of a limit}
+Take a subsequence along which $v_h\to u$ uniformly and $c_i(h)\to C_i$
+for every $i$. For each component let $a_i$ be the value of $u$ on it.
+Indeed $u$ is a Lipschitz viscosity solution of $|Du|=T$, hence is
+$1$-Lipschitz for $d_T$ by the almost everywhere gradient bound and
+mollification. We have
+\begin{equation}\label{eq:represented}
+             u(x)=\min_i\{a_i+d_i(x)\}.
+\end{equation}
+For completeness, the right side is $1$-Lipschitz for $d_T$ and agrees
+with $u$ on $Z$. Multiply it by $1-\theta$, $0<\theta<1$, then mollify
+finely on the complement of small tubes about $Z$. The gradient norm is
+strictly less than $T$ there by uniform continuity and positivity.
+Subtract the positive part of the largest boundary excess over $u$.
+An interior maximum of the resulting function minus $u$ is impossible
+by the viscosity supersolution test. Remove the mollification, shrink the
+tubes and let $\theta\downarrow0$. This gives the inequality missing
+from the path bound.
+
+On the tube about a fixed component, one always has $u\le a_i+S$ by the
+normal path. Moreover
+\begin{equation}\label{eq:distance}
+          (1-\sigma/2)S\le d_i\le S
+\end{equation}
+on a small enough tube. For the lower bound use
+$|\nabla((1-\sigma/2)S)|\le T$ on a slightly larger tube. A path leaving
+the larger tube has a fixed positive cost before leaving, by $T\ge cr$.
+Decrease the inner tube so that this cost exceeds its supremum of $S$.
+This proves \eqref{eq:distance}.
+
+\smallhead{Upper bounds at the centers}
+We claim $a_i\le C_i$ for all $i$. If $a_i>C_i$, take $\sigma$ so small
+that $(1+\sigma)C_i<a_i$. Pass to a further subsequence where $z_h\to z_0$.
+Choose a small fixed upper-test patch about $z_0$. On it let $B$ be
+nonnegative, zero at $z_0$, strictly positive on the lateral boundary,
+and so small in $C^2$ that
+\[
+          (1+\sigma)C_i+\|\Delta B\|_\infty<a_i .
+\]
+For a point use $B=0$. Consider $W_h=a_i-\delta+S_h^++B$. Choose the fixed
+$\delta>0$ smaller than the remaining strict margin and so small that
+$W_h>u$ by a fixed amount on the boundary for small $h$. This is possible
+because $u\le a_i+S$, $S_h^+\to(1+\sigma)S$, and $\sigma S+B$ is strictly
+positive on the compact boundary. The inner part of the tube satisfies
+\[
+        W_h-\Delta W_h+H(x,DW_h)/h>0
+\]
+by \eqref{eq:derivatives} and \eqref{eq:plus}. The outer part satisfies
+the same strict inequality by the divergent lower bound in
+\eqref{eq:plus}. Thus $W_h$ is an upper barrier for $v_h$, contradicting
+$u(z_0)=a_i$ at the center.
+
+\smallhead{Lower bounds at the generating centers}
+Call a component generating if
+\[
+             a_i<a_j+d_T(Z_j,Z_i)\qquad(j\ne i).
+\]
+On a neighborhood of a generating component, \eqref{eq:represented}
+is $u=a_i+d_i$. Suppose $a_i<C_i$ there and choose $\sigma>0$ so small
+that $a_i<(1-\sigma)C_i$. On a sufficiently small tube use
+$W_h=a_i+\delta+S_h^-$. Choose the fixed $\delta>0$ smaller than the
+strict margin and than the minimum of $\sigma S/2$ on the tube boundary.
+Then $W_h$ lies strictly below $u$ on the boundary for small $h$, by
+\eqref{eq:distance}. It is a strict subsolution inside by
+\eqref{eq:derivatives} and \eqref{eq:minus}, using $S_h^-=O(R^2)$
+on $r\le(1+\eta)R$. Comparison contradicts $u=a_i$ on the component.
+We conclude $a_i=C_i$ at every generating component.
+
+Any nongenerating component has an equality with another component
+of strictly smaller value. Following these equalities ends at a generating
+component. The triangle inequality then shows that the minimum in
+\eqref{eq:represented} is attained by a generating component at every
+point. Since $C_i\ge a_i$ everywhere and equality holds on these
+generators, replacing $a_i$ by $C_i$ leaves the envelope unchanged.
+This proves \eqref{eq:envelope} along every extracted subsequence, hence
+as $h\downarrow0$. \hfill$\square$

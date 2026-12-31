@@ -1,0 +1,84 @@
+\section{Prescribing limiting values}\label{sec:example}
+
+\smallhead{A fixed kinetic energy}
+Take $K(0)=0$ and $K(s)=s^2\exp(-1/s^2)$ for $s>0$. Then
+\[
+  K''(s)=(2+2/s^2+4/s^4)\exp(-1/s^2)>0 .
+\]
+Thus $p\mapsto K(|p|)$ is smooth and strictly convex, with zero Hessian
+at the origin. It has quadratic growth and satisfies \eqref{eq:rapid}.
+
+\smallhead{The example on the first page}
+For $r$ the distance to the single well, put
+$T(r)=r(2+\sin(\log(1/r)))$ near zero. Its derivative lies between
+$2-\sqrt2$ and $2+\sqrt2$, and the $j$th derivatives on the punctured
+interval are $O_j(r^{1-j})$. Hence $K(T(r))$ extends smoothly and flatly
+across the center. For $h=h(t)$ on the first page, the inverse radius
+is $R=\ee^{-t}$. Theorem~\ref{thm:local} gives the claimed formula with
+$k_1=1$. Since $h(t)$ decreases to zero through all small values and
+the single component generates the entire limit, the full cluster set
+is $\{a+d_1:1\le a\le3\}$.
+
+For a concrete example insensitive to shifting the solution by constants,
+take a second well with $T(r)=2r$ and the same kinetic energy. Choose the
+potential between the wells high enough that $d_T(Z_1,Z_2)>2$. Then
+\[
+             v_{h(t)}(x_1)-v_{h(t)}(x_2)=\sin t+o(1).
+\]
+The distance condition is achieved by placing an interval with $T$ a
+sufficiently large constant on each of the two arcs between the wells.
+
+\smallhead{Smooth paths with prescribed accumulation}
+We record the elementary device used twice below. In a metrizable locally
+convex space with increasing defining seminorms, let $C$ be nonempty,
+compact and connected. There is a smooth path $a(t)$, $t\ge0$, with
+relatively compact image, cluster set $C$ at infinity, and all positive
+order time derivatives tending to zero in each seminorm.
+At stage $j$ visit a finite $1/j$-net, connecting the points by $1/j$-chains
+in $C$ for a compatible metric, starting at the previous endpoint.
+Such chains exist since each reachability class is relatively open.
+Use a smooth interpolation along each straight segment in unit time,
+with the same scalar cutoff flat at both endpoints. Repeat a point if a
+stage is empty. Successive endpoints become arbitrarily close in each
+seminorm by compactness. This proves relative compactness and all derivative
+claims. Uniformly stretching time gives any required small bound on finitely
+many positive-order derivatives. When the space is $C^\infty$ the
+interpolations are jointly smooth in time and space.
+
+\smallhead{Proof of Theorem~\ref{thm:critical}}
+Choose such a path in $\R^m$ for the given $C$. Its coordinates $a_i(t)$
+are bounded above and bounded away from zero by the segment construction.
+Assume $|a_i'|\le a_i/2$. Near $s=0$ define
+\begin{equation}\label{eq:inverse}
+       R_i(s)=s/a_i(\log(1/s)),\qquad T_i=R_i^{-1}.
+\end{equation}
+The derivative $R_i'=(a_i+a_i')/a_i^2$ is bounded above and below by
+positive constants. Its $j$th derivatives are $O_j(s^{1-j})$ and implicit
+differentiation gives the analogous estimates for $T_i$. In particular
+$V=K(T_i(r))$ is smooth and flat at the well. Extend $T$ positively and
+smoothly between the neighborhoods, with the path distances between any
+two centers greater than twice the maximum coordinate of $a$. This is
+possible by using a sufficiently large constant on a subinterval between
+each pair of consecutive centers. The potential is now fixed.
+At $s_h=K^{-1}(h)$ we have
+\[
+              v_h(x_i)=a_i(\log(1/s_h))+o(1)
+\]
+by Theorem~\ref{thm:local}, since there is no clipping by another component.
+The map $A\mapsto\min_i(A_i+d_i)$ from $C$ to the uniform cluster set is
+continuous with inverse evaluation. This proves the claim.
+
+For the variant with $H_{pp}$ positive except at $(x_i,0)$ choose
+$b=\exp(-1/r^4)$ near each well, zero at the center, and extend positively
+away from the centers. Redefine $V=K(T)+b T^2$. The new $V$ is smooth
+with the same zero set. Condition~\eqref{eq:tiny} follows from
+$h=s_h^2\exp(-1/s_h^2)$. The proof and all the distances are unchanged.
+\hfill$\square$
+
+\smallhead{More than one length scale}
+In this example every spatial derivative of $V$ at every well is zero.
+Thus prescribing all these jets and the entire kinetic energy leaves the
+cluster set of the center values undetermined. The ambiguity persists with
+a fixed number of wells and fixed locations. The formula describes a limit
+set as the parameter tends to zero and imposes no claim about how quickly
+a particular value is approached.

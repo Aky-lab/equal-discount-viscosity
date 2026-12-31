@@ -1,0 +1,115 @@
+\section{A nonlinear equation on a limiting trace}\label{sec:trace}
+
+This construction proves Theorem~\ref{thm:trace}. It allows the whole trace
+to vary, at the price of losing strict momentum convexity on two sheets.
+We first give the transfer principle. In coordinates $(x,y)\in
+\T^n\times\T^1$ use $-a\le y\le a$ with $a=1/2$, and write $(p,q)$ for
+the two momentum variables.
+
+Let $F(t,x,p)$, $t\ge0$, be a smooth family of Hamiltonians, strictly
+positive definite in $D^2_{pp}F$. Suppose all its derivatives of every
+fixed order are bounded on bounded momentum sets, uniformly in $t$, and
+$|F|+|F_x|\le C(1+|p|^2)$. Let $U_t(x)$ be a family uniformly bounded
+in every smooth norm with
+\begin{equation}\label{eq:tangent}
+          U_t-\Delta_x U_t+F(t,x,DU_t)=0.
+\end{equation}
+Only spatial derivatives of $U_t$ enter the estimates.
+
+Define
+\[
+ B(y)=\begin{cases}\exp(-1/\sin^2(\pi y))&y\ne0,\\0&y=0,\end{cases}
+ \quad b=B',\qquad
+ A(y,x,p)=y\,\eta(y)\,F(\log(1/|y|),x,p)
+\]
+for $0<|y|<a$, with $A=0$ at the endpoints and zero. Here $\eta$ is even,
+smooth, in $[0,1]$, one near zero, positive on $(-a,a)$ and flat to zero
+at the endpoints. Choose $\sup |y|\eta(y)$ sufficiently small, as specified
+below. This is possible by making the neighborhood of zero small and keeping
+a positive, arbitrarily small tail. The function $A$ is odd in $y$, smooth
+away from zero, and Lipschitz in $y$ on bounded momentum sets, also after
+any fixed number of $x,p$ derivatives. The product $bA$ is smooth everywhere
+because $b$ is flat at zero and the higher $y$ derivatives of $A$ grow
+at most polynomially in $1/|y|$.
+
+Put $\chi(s)=s+\sqrt{1+s^2}-1$. Choose a smooth nondecreasing convex
+function $P$ of a nonnegative argument, zero below a large threshold and
+of slope one for all sufficiently large arguments. Take
+\begin{equation}\label{eq:HH}
+  H(x,y,p,q)=\chi\!\left(b(y)(q+A(y,x,p))\right)+P(|p|^2+q^2).
+\end{equation}
+This is smooth and satisfies \eqref{eq:growth}, since $\chi\ge-1$
+and $0<\chi'<2$. Convexity follows from $yb(y)\ge0$ and $\chi''>0$.
+For $0<|y|<a$ the Hessian is positive definite. The inner Hessian controls
+the $p$ directions and the outer second derivative controls the remaining
+vertical direction. At $y=0,a$ the Hamiltonian is flat on a ball of momenta.
+
+For small $h$ let $r_h>0$ be the first solution of $B(r_h)=h$ and put
+$t_h=\log(1/r_h)$. For a smooth $U$ in the closure of the family of
+initial traces define $\cE(U)$ to be the solution of
+\begin{equation}\label{eq:extension}
+       \partial_y Z=-A(y,x,D_x Z),\qquad Z(x,0)=U(x).
+\end{equation}
+The smallness of $\sup |y|\eta$ will guarantee this solution is globally
+defined and $C^1$, with continuous dependence on $U$.
+
+\begin{thm}[Transfer of tangential equations]\label{thm:transfer}
+With these choices, the solutions of \eqref{eq:main} for the fixed
+Hamiltonian \eqref{eq:HH} satisfy
+\begin{equation}\label{eq:transfer}
+                 \|v_h-\cE(U_{t_h})\|_\infty\to0 .
+\end{equation}
+The cutoff $P$ can be chosen once for the given family. In particular
+the equation on the limiting trace can have a nonquadratic Hamiltonian.
+\end{thm}
+
+\subsection{The normal calculation}
+For $0\le y\le a$ let $w_h(y)=\exp(-B(y)/h)$ and
+\[
+ \bar F_h(x,p)=\frac{\int_0^a b(y)A(y,x,p)w_h(y)\dd y/h}
+                       {\int_0^a w_h(y)\dd y}.
+\]
+Uniformly on bounded momentum sets with any fixed number of $x,p$
+derivatives,
+\begin{equation}\label{eq:avg}
+                     \bar F_h=F(t_h,\cdot,\cdot)+o(1).
+\end{equation}
+Indeed $w_h$ differs from $\one_{[0,r_h]}$ in $L^1(0,a)$ by $o(r_h)$.
+For fixed $0<\theta<1$ one has $B((1-\theta)r_h)/h\to0$ and
+$B((1+\theta)r_h)/h\ge h^{-c_\theta}$ for small $h$ and some
+$c_\theta>0$. Bound the intermediate band by its length and then send
+$\theta$ to zero. Integration by parts changes the numerator to
+$\int_0^a A_y w_h$. The derivative is bounded, so the numerator equals
+$A(r_h,x,p)+o(r_h)$. This proves \eqref{eq:avg}.
+
+Define the smooth odd periodic function
+\[
+ D_h(y,x,p)=w_h(y)^{-1}
+       \int_0^y [b(s)A(s,x,p)/h-\bar F_h(x,p)]w_h(s)\dd s .
+\]
+Smoothness holds even though $A$ itself may have a corner, since $bA$ is
+smooth. The integral vanishes at $a$ and the integrand is even and periodic.
+Direct differentiation and integration by parts give
+\begin{align}
+  -(D_h)_y+(b/h)(D_h+A)&=\bar F_h,\label{eq:cancel}\\
+  D_h+A&=w_h(y)^{-1}\int_y^a (\bar F_h-A_s)w_h(s)\dd s
+                               \qquad(0\le y\le a).\label{eq:tail}
+\end{align}
+
+Write $m_h(y)=w_h(y)^{-1}\int_y^a w_h(s)\dd s$ on this half interval.
+We need the uniform bounds
+\begin{equation}\label{eq:mh}
+              \sup m_h=o(1),\qquad b(y)m_h(y)\le C h .
+\end{equation}
+For the first split the integral at $y+\delta$. Strict increase of $B$
+makes the part at distances at least $\delta$ exponentially small,
+uniformly by compactness. For the second note
+$B(s)-B(y)\ge c b(y)(s-y)$ for $0\le y\le s\le a$.
+Near zero this follows from convexity, and near $a$ from
+$b(t)\asymp a-t$ by integration. On the remaining pairs the secant ratio
+has a positive lower bound by continuity, or by splitting away from the
+diagonal. Integrating the exponential proves the estimate.
+In particular, with the same uniformity as in \eqref{eq:avg},
+\begin{equation}\label{eq:D}
+       D_h=-A+o(1),\qquad b(D_h+A)=O(h).
+\end{equation}

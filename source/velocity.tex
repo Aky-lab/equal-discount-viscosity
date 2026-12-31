@@ -1,0 +1,146 @@
+\section{The local formula}\label{sec:local}
+
+Consider now
+\begin{equation}\label{eq:isotropic}
+ H(x,p)=K(|p|)+b(x)|p|^2-V(x),\qquad b,V\ge0 .
+\end{equation}
+The smooth radial kinetic energy is strictly convex, $K(0)=0$,
+and has quadratic growth at infinity as in \eqref{eq:growth}.
+Assume it varies rapidly at zero in the precise sense
+\begin{equation}\label{eq:rapid}
+ \lim_{s\downarrow0}\frac{K(\alpha s)}{K(s)}
+ =\begin{cases}0&0<\alpha<1,\\+\infty&\alpha>1.\end{cases}
+\end{equation}
+Write $s_h=K^{-1}(h)$ and define $T(x)\ge0$ by
+$K(T(x))+b(x)T(x)^2=V(x)$. Thus \eqref{eq:crit} is the eikonal equation
+$|Du|=T$. Assume the following conditions.
+\begin{enumerate}
+\item $Z=V^{-1}(0)$ is a finite disjoint union of nonempty connected,
+closed smooth embedded submanifolds $Z_i$ without boundary, of codimensions
+$k_i\ge1$. Points are allowed.
+\item In a tubular neighborhood of each $Z_i$ use the nearest projection
+$z$ and the ordinary distance $r$ to $Z_i$. Suppose $T=T_i(r,z)$, smooth
+for $r>0$, with
+\begin{equation}\label{eq:rad}
+    0<c\le\partial_r T_i\le C,\qquad
+    |D_z T_i|+|D_z^2 T_i|\le Cr .
+\end{equation}
+The tangential bounds use finitely many local charts. In particular
+$cr\le T_i\le Cr$ there.
+\item For every fixed $L$ one has
+\begin{equation}\label{eq:tiny}
+  \sup_{\dist(x,Z)\le Ls_h} b(x)s_h^2=o(h).
+\end{equation}
+This holds automatically for $b=0$.
+\end{enumerate}
+
+Let $d_T$ be the path pseudometric with length density $T$,
+\[
+ d_T(x,y)=\inf_\gamma \int T(\gamma)|\dot\gamma|,
+ \qquad d_i(x)=d_T(Z_i,x).
+\]
+Use absolutely continuous paths. Each $Z_i$ collapses to a point, and
+different components have positive distance. Let $R_i(h,z)$ solve
+$T_i(R_i(h,z),z)=s_h$, and set
+\begin{equation}\label{eq:coeff}
+   R_i(h)=\max_{z\in Z_i}R_i(h,z),\qquad
+   \alpha_i(h)=s_h/R_i(h),\qquad
+   c_i(h)=k_i\alpha_i(h).
+\end{equation}
+The ratios $\alpha_i$ stay in $[c,C]$.
+
+\begin{thm}[Local comparison formula]\label{thm:local}
+Under these assumptions,
+\begin{equation}\label{eq:envelope}
+      v_h(x)=\min_i\{c_i(h)+d_i(x)\}+o(1)
+                  \qquad\text{uniformly on }\T^d .
+\end{equation}
+\end{thm}
+
+The maximum radius in \eqref{eq:coeff} selects the smallest normal
+slope among points of a component. The factor $k_i$ is the Laplacian
+of half the squared distance at that component. No derivative at $r=0$
+of the speed $T_i$ is assumed.
+
+\subsection{The comparison functions}
+
+Work at one component and suppress its index. Write $k=k_i$, $R=R_i(h)$,
+$\alpha=\alpha_i(h)$ and
+\[
+           S(r,z)=\int_0^r T(t,z)\dd t .
+\]
+Then $cr^2/2\le S\le Cr^2/2$. We use the elementary tubular estimates
+$|\nabla r|=1$, $\Delta r=(k-1)/r+O(1)$ and the orthogonality of
+$\nabla r$ to gradients pulled back by the nearest projection.
+The first two follow by writing the smooth squared distance in normal
+coordinates, where its Hessian on the submanifold is twice the normal
+projection. The projection has bounded first and second derivatives
+on the smaller tube. In particular
+$|\nabla S|\le T(1+C_1r^2)$ and $\Delta S$ is bounded off $Z_i$.
+
+Fix a small $0<\sigma<1/4$. We will decrease the fixed tube radius $r_0$
+depending on $\sigma$, then take $h$ small. Let $\omega$ be a smooth
+nondecreasing cutoff equal to zero on $(-\infty,1+\eta]$ and one on
+$[1+2\eta,\infty)$, with $\eta>0$ small depending on $\sigma,c,C$.
+Put
+\begin{align}
+  p_h^\pm(r,z)&=(1\pm\sigma)\big[(1-\omega(r/R))\alpha r
+                               +\omega(r/R)T(r,z)\big],\label{eq:slope}\\
+  S_h^\pm(r,z)&=\int_0^r p_h^\pm(t,z)\dd t.\label{eq:test}
+\end{align}
+These are smooth as functions $S_h^\pm$ across the center since they
+are exactly quadratic there. Uniformly on the tube,
+\begin{equation}\label{eq:derivatives}
+ \begin{split}
+ S_h^\pm&=(1\pm\sigma)S+O(R^2),\qquad
+     |\Delta S_h^\pm|\le C_\sigma,\\
+ \Delta S_h^\pm&=k(1\pm\sigma)\alpha+O(r)
+                   \qquad(r\le(1+\eta)R).
+ \end{split}
+\end{equation}
+Indeed differentiating the cutoff costs $O_\sigma(1/R)$ multiplied
+by $O(R)$, and the first two tangential derivatives of $S_h^\pm$
+are $O(r^2)$. The dependence on $\sigma$ is harmless with this order of
+limits.
+
+\begin{lem}[Signs of the Hamiltonian]\label{lem:sign}
+For the lower test on the whole tube $r\le r_0$,
+\begin{equation}\label{eq:minus}
+ H(x,\nabla S_h^-)/h\le o(1),
+ \qquad
+ \sup_{(1+\eta)R\le r\le r_0} H(x,\nabla S_h^-)/h\to-\infty .
+\end{equation}
+For an upper test choose $z_h$ realizing $R$. In a fixed-size
+neighborhood of $z_h$ on the component, for every smooth tangential
+function $B$ pulled back by the nearest projection,
+\begin{equation}\label{eq:plus}
+ H(x,\nabla(S_h^++B))/h\ge-o(1),
+ \qquad
+ \inf_{(1+\eta)R\le r\le r_0} H(x,\nabla(S_h^++B))/h\to+\infty .
+\end{equation}
+The neighborhood can be taken about a limit of $z_h$ along a subsequence.
+\end{lem}
+\begin{proof}
+At $r=R$ one has $T(R,z)\ge s_h=\alpha R$ for every $z$ and equality at
+$z_h$. By \eqref{eq:rad}, for $|r/R-1|\le2\eta$ one has
+$T(r,z)\ge (1-\sigma/4)\alpha r$ everywhere, and
+$T(r,z)\le(1+\sigma/4)\alpha r$ near $z_h$, by first choosing $\eta$
+and then the neighborhood sufficiently small. Hence for $r\ge(1-\eta)R$
+the lower normal derivative is at most $(1-\sigma/2)T$ and the upper
+one at least $(1+\sigma/2)T$ on their respective domains, including the
+transition of the cutoff and the region beyond. Tangential derivatives
+increase the norm in the upper test. In the lower test their size $O(r^2)$
+still leaves $|\nabla S_h^-|\le(1-\sigma/4)T$ for $r_0$ small.
+On $r\ge(1+\eta)R$ we have $T\ge(1+c\eta/C)s_h$ everywhere.
+Convexity gives $K((1-\theta)T)\le(1-\theta)K(T)$ and
+$K((1+\theta)T)\ge(1+\theta)K(T)$. Now use \eqref{eq:rapid}.
+The quadratic term has the same favorable sign when compared to
+$b(x)T^2$.
+
+For $r\le(1-\eta)R$ the lower gradient norm is at most $(1-\sigma)s_h$,
+so the whole kinetic part is $o(h)$ by \eqref{eq:rapid} and
+\eqref{eq:tiny}. In the upper test shrink the tangential neighborhood
+further so that $T(R,z)\le s_h+c\eta R/2$ there. Then
+$T(r,z)\le(1-c\eta/(2C))s_h$, giving $V=o(h)$. The kinetic part is
+nonnegative, which proves the two remaining bounds.
+\end{proof}

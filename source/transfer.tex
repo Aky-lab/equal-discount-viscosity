@@ -1,0 +1,113 @@
+\section{Proof of transfer and the trace theorem}\label{sec:transfer}
+
+\smallhead{Extending the traces}
+For small $h$ solve
+\begin{equation}\label{eq:extendh}
+ \partial_y Z_h=D_h(y,x,D_x Z_h),\qquad Z_h(x,0)=U_{t_h}(x).
+\end{equation}
+We justify the uniform characteristic construction used here and in
+\eqref{eq:extension}. Write $D$ for either $D_h$ or $-A$.
+Fix a momentum ball of radius $2+\sup_t\|DU_t\|_\infty$. Make the
+supremum in $y$ of the $C^3_{x,p}$ norm of $A$ sufficiently small on
+that ball by choosing $\eta$. Equation~\eqref{eq:D} gives the same
+small bound, up to $o(1)$, for $D_h$. The characteristic system
+\[
+  \dot x=-D_p,\qquad \dot p=D_x,\qquad
+  \dot Z=D-p\cdot D_p
+\]
+starts at $(\xi,DU(\xi),U(\xi))$. Up to time $a$ in either direction
+it stays in the ball. The $x$ map from $\xi$ is the identity plus a
+periodic perturbation with derivative norm less than $1/2$, by the
+variational system and Gronwall's inequality using the common Hessian
+bound on $U$. It is a diffeomorphism, for example by solving the inverse
+equation by contraction on the lift. The identity
+$\partial_\xi Z=p\cdot\partial_\xi x$ follows by differentiation and the
+initial data. This constructs the graph solution and gives continuous
+dependence in the uniform norm on the initial $C^2$ data and the
+$C^2_{x,p}$ coefficients. Higher spatial derivatives are bounded by the
+differentiated systems. Oddness of $D$ in $y$ and periodicity give even
+solutions with coincident values at $-a,a$. Smooth coefficients give smooth
+periodic solutions by uniqueness at the joined boundary. For $D=-A$
+continuity in $y$ suffices for $C^1$ solutions.
+In particular
+\begin{equation}\label{eq:extendclose}
+  \|Z_h-\cE(U_{t_h})\|_\infty=o(1),\qquad
+  \|Z_h(\cdot,y)-U_{t_h}\|_{C_x^2}\le C y^2+o(1).
+\end{equation}
+For the latter integrate \eqref{eq:extendh}, using the bounds on three
+spatial derivatives and $D_h=O(|y|)+o(1)$ through two $x,p$ derivatives.
+
+\smallhead{The residual}
+Choose the threshold for $P$ large enough to contain these graphs with
+a fixed margin in momentum. Write
+$\cR_h(Z)=Z-\Delta Z+h^{-1}H(x,y,D_x Z,\partial_y Z)$.
+At $p=D_x Z_h$, differentiation gives
+\[
+ \partial_{yy} Z_h=(D_h)_y+(D_h)_p\cdot
+                 ((D_h)_x+D^2_{xx}Z_h(D_h)_p).
+\]
+Since $\chi(s)=s+O(s^2)$ at zero, \eqref{eq:D} and \eqref{eq:cancel} give
+\begin{align*}
+ \cR_h(Z_h)&=Z_h-\Delta_x Z_h+\bar F_h(x,p)\\
+ &\quad -(D_h)_p\cdot((D_h)_x+D^2_{xx}Z_h(D_h)_p)+O(h).
+\end{align*}
+All evaluations of $D_h$ use $(y,x,p)$. Equations~\eqref{eq:tangent},
+\eqref{eq:avg} and \eqref{eq:extendclose} imply
+\begin{equation}\label{eq:res}
+                |\cR_h(Z_h)|\le C(1-\cos(2\pi y))+o(1).
+\end{equation}
+
+\smallhead{A vertical barrier}
+Put $W(y)=1-\cos(2\pi y)$, let $\bar W_h=\int_0^a W w_h/\int_0^a w_h=o(1)$,
+and choose the even periodic function $k_h$ with $k_h(0)=0$ and
+\[
+ k_h'(y)=w_h(y)^{-1}\int_0^y(\bar W_h-W(s))w_h(s)\dd s .
+\]
+Then $-k_h''+b k_h'/h=W-\bar W_h$.
+Using the integral from $y$ to $a$ and \eqref{eq:mh} shows that
+$\|k_h\|_{C^1}=o(1)$ and $b k_h'=O(h)$.
+For fixed $L>C$ from \eqref{eq:res}, the cutoff still vanishes at the
+perturbed momenta. Hence
+\[
+ \cR_h(Z_h\pm L k_h)=\cR_h(Z_h)\pm L(k_h+W-\bar W_h)+O_L(h).
+\]
+There exist $\delta_h\downarrow0$ such that
+$Z_h+L k_h+\delta_h$ is a supersolution and $Z_h-L k_h-\delta_h$ a
+subsolution. Comparison proves \eqref{eq:transfer}. \hfill$\square$
+
+\smallhead{Proof of Theorem~\ref{thm:trace}}
+Take the smooth path $U_t$ for $\K$ from Section~\ref{sec:example} and set
+\begin{equation}\label{eq:choice}
+ F(t,x,p)=\Delta U_t(x)-U_t(x)+
+    |p-DU_t(x)|^2+\sqrt{1+|p-DU_t(x)|^2}-1 .
+\end{equation}
+This satisfies the hypotheses, including \eqref{eq:tangent}.
+Every sufficiently large $t$ occurs as $t_h$ by taking $h=B(\exp(-t))$.
+Continuity of the characteristic construction and \eqref{eq:transfer}
+therefore give exactly $\cE(\K)$ as the cluster set. Restriction is the
+inverse and is continuous in uniform topology. The smooth and uniform
+topologies coincide on $\K$ by compactness and the Hausdorff property of
+the uniform topology. \hfill$\square$
+
+\begin{cor}\label{cor:continua}
+Every nonempty compact connected metrizable space is homeomorphic to the
+entire uniform cluster set of \eqref{eq:main} for some smooth coercive convex
+$H$ on the two-dimensional torus.
+\end{cor}
+\begin{proof}
+For a compact metric space $X$, take a dense sequence $z_j$, $j\ge1$,
+allowing repetitions. Map $x$ to the smooth periodic function
+\[
+        \sum_{j\ge1}2^{-j^2}\frac{d(x,z_j)}{1+\diam X}
+                        \cos(2\pi j\,\cdot).
+\]
+The series is uniformly convergent with every derivative and is continuous
+as a map into $C^\infty$. Its coefficients separate points by density.
+Compactness gives an embedding, so Theorem~\ref{thm:trace} applies.
+\end{proof}
+
+This topological range is sharp. For any Hamiltonian satisfying
+\eqref{eq:growth} with bounded $v_h$, the solution depends continuously on
+$h>0$ by elliptic compactness at positive parameters and uniqueness.
+The cluster set is the nested intersection of the compact connected
+closures of the images of $(0,1/j]$.

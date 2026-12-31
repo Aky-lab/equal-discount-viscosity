@@ -1,0 +1,37 @@
+\section{Basic estimates}\label{sec:compact}
+
+Our Hamiltonians are smooth and obey, with fixed $c,C>0$,
+\begin{equation}\label{eq:growth}
+ c|p|^2-C\le H(x,p)\le C(1+|p|^2),\qquad
+ |H_x(x,p)|\le C(1+|p|^2).
+\end{equation}
+For each $0<h\le1$ there is a unique smooth periodic solution, and
+\begin{equation}\label{eq:basic}
+                \|h v_h\|_\infty+\|Dv_h\|_\infty\le C'.
+\end{equation}
+Indeed the maximum principle at extrema bounds the first term.
+At a maximum of $|Dv_h|^2$, put $p=Dv_h$. Differentiation gives
+\[
+ h|D^2v_h|^2+h|p|^2\le C|p|(1+|p|^2),\qquad
+ (H(x,p)+hv_h)^2\le d h C |p|(1+|p|^2).
+\]
+Coercivity in \eqref{eq:growth} gives the second bound. For existence,
+continue from $H=|p|^2$ by convex interpolation. These estimates are uniform
+on the interpolation. At fixed $h$ the equation bounds $\Delta v_h$,
+giving $W^{2,p}$ estimates for every finite $p$, then Hölder bounds for the
+gradient and the usual Schauder estimates. This proves closedness.
+The linearized operator $h-h\Delta+H_p\cdot D$ is invertible by elliptic
+Fredholm theory and the maximum principle, giving openness. Uniqueness
+follows by the same principle. We will also use comparison with smooth
+subsolutions and supersolutions, globally or on domains with boundary.
+
+For the first construction $H(x,0)\le0$, so $v_h\ge0$. The local argument
+below also bounds $v_h$ above independently of $h$. In the second
+construction this two-sided bound follows from explicit barriers.
+It follows in both constructions that every uniform limit solves
+\begin{equation}\label{eq:crit}
+                         H(x,Du)=0
+\end{equation}
+in the viscosity sense, by passing to limits in smooth touching tests.
+In particular the critical constant is zero. Uniform convergence is always
+understood on the entire compact torus unless a restriction is indicated.

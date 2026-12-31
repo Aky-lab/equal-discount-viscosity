@@ -1,0 +1,106 @@
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries HAMILTON--JACOBI EQUATIONS}
+\par\vspace{11pt}
+{\raggedright\noindent\color{ink}\fontsize{25}{29}\selectfont\bfseries
+Nonselection at equal discount\\
+and viscosity\par}
+\vspace{8pt}
+\noindent{\large\textbf{Akram Younso}}\quad{\small Project director and contact person}\\[2pt]
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\par\medskip
+\noindent{\color{accent}\rule{\linewidth}{0.7pt}}
+\par\medskip
+\noindent\textbf{Abstract.}
+Consider the unique periodic solution of
+\[
+           h v_h+H(x,Dv_h)-h\Delta v_h=0,\qquad h\downarrow0 .
+\]
+We give a negative answer to the general convex convergence question
+in Remark 4(iv) of Mitake, Ni and Tran \cite{MNT}. A fixed smooth,
+superlinear and strictly convex kinetic energy in one space dimension
+suffices. With two wells even the difference of the solution values at
+two fixed points can fail to converge. A local comparison formula allows
+one to prescribe any compact connected set of positive values at finitely
+many wells. A second construction realizes arbitrary compact connected
+families of smooth functions as limiting traces for a smooth convex
+Hamiltonian in one extra dimension. Neither construction is uniformly
+convex in momentum. The critical additive constant is zero throughout.
+
+\bigskip
+\noindent{\bfseries\color{ink}One explicit example}\par\medskip
+\noindent On a circle use $H(x,p)=K(|p|)-V(x)$.
+Set $K(s)=s^2\exp(-1/s^2)$ for $s>0$ and $K(0)=0$.
+This is smooth, strictly convex and of quadratic growth.
+Give $V$ a single zero at $0$, with
+\[
+  V(x)=K\!\left(|x|(2+\sin(\log(1/|x|)))\right)
+           \qquad(0<|x|\ll1).
+\]
+Extend positively and smoothly elsewhere. Both functions are smooth even
+at zero. For large $t$ set
+\[
+        h(t)=K\big(\ee^{-t}(2+\sin t)\big).
+\]
+The result at the center is
+\begin{equation*}
+ \boxed{\quad v_{h(t)}(0)=2+\sin t+o(1).\quad}
+\end{equation*}
+In particular the cluster set at this point is the entire interval $[1,3]$.
+Sections~\ref{sec:local}--\ref{sec:example} give the proof and the
+two-well version.
+
+\newpage
+
+\section{What changes at the critical scaling}\label{sec:intro}
+
+Write $\T^d=\R^d/\mathbb Z^d$. We study
+\begin{equation}\label{eq:main}
+        h(v_h-\Delta v_h)+H(x,Dv_h)=0\quad\text{on }\T^d.
+\end{equation}
+The coefficient of the value itself is the discount. The coefficient of
+$-\Delta$ is the viscosity. A positive discount fixes the additive constant,
+so both the value at a point and differences of values are meaningful.
+
+Mitake, Ni and Tran \cite{MNT} obtain selection in the mechanical
+nondegenerate setting at this scaling. They ask whether convergence holds
+in general for $C^2$ coercive convex Hamiltonians. Related results for
+hyperbolic Aubry sets are given by Iturriaga and Sánchez Morgado
+\cite{ISM}. The setting with faster vanishing viscosity has a different
+selection principle \cite{NOD}. A counterexample at zero discount
+\cite{LTY} does not give a counterexample to \eqref{eq:main}.
+
+\begin{thm}[Strict convexity]\label{thm:critical}
+There is a single smooth, even, strictly convex and superlinear function of
+one momentum variable, of quadratic growth at infinity, with the following
+property. For any distinct $x_1,\ldots,x_m$ on a circle and nonempty compact
+connected $C\subset(0,\infty)^m$ one can choose a nonnegative smooth
+potential $V$, vanishing exactly at these points, such that for
+$H(x,p)=K(|p|)-V(x)$ the cluster set of
+\[
+           (v_h(x_1),\ldots,v_h(x_m))
+\]
+is exactly $C$. The full uniform cluster set is homeomorphic to $C$ by this
+evaluation. In a variant $H_{pp}$ is strictly positive except at the $m$
+phase points $(x_i,0)$.
+\end{thm}
+
+Throughout, strict convexity means strict inequality on nontrivial chords.
+It does not require the Hessian to be positive definite at every point.
+The last distinction is essential in the examples. Theorem~\ref{thm:critical}
+makes no assertion about the general Tonelli problem.
+
+\begin{thm}[Traces]\label{thm:trace}
+Let $\K$ be any nonempty compact connected subset of
+$C^\infty(\T^n)$ with its smooth topology. On $\T^{n+1}$ there is a fixed
+smooth coercive convex Hamiltonian of quadratic growth for which the
+uniform cluster set of $v_h$ is mapped homeomorphically onto $\K$ by
+restriction to $\T^n\times\{0\}$. The momentum Hessian is positive
+definite away from two spatial hypersurfaces.
+\end{thm}
+
+The two proofs use different features of degeneracy. In
+Theorem~\ref{thm:critical} the active scale is where the kinetic energy
+first reaches $h$. In Theorem~\ref{thm:trace} a normal drift averages a
+tangential Hamiltonian at a scale that moves with $h$. The first theorem
+requires only barriers for the original equation. The second uses a
+nonlinear first-order equation for extending the trace.
